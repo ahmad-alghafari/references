@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>مكتبة المراجع المترجمة </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --bg-base: #f4f7fb;
+            --bg-gradient-1: rgba(37, 99, 235, 0.10);
+            --bg-gradient-2: rgba(14, 165, 233, 0.10);
+            --surface: rgba(255, 255, 255, 0.88);
+            --surface-solid: #ffffff;
+            --surface-media: #eef3f9;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --border-color: rgba(15, 23, 42, 0.10);
+            --border-hover: rgba(37, 99, 235, 0.45);
+            --accent: #2563eb;
+            --accent-soft: rgba(37, 99, 235, 0.10);
+            --accent-text: #1d4ed8;
+            --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.05);
+            --shadow-card: 0 10px 30px -10px rgba(15, 23, 42, 0.10);
+            --shadow-hover: 0 22px 44px -12px rgba(37, 99, 235, 0.22);
+            --radius-xl: 22px;
+            --radius-lg: 16px;
+            --radius-pill: 999px;
+            --transition: 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        html[data-theme="dark"] {
+            --bg-base: #090e1a;
+            --bg-gradient-1: rgba(56, 189, 248, 0.12);
+            --bg-gradient-2: rgba(99, 102, 241, 0.12);
+            --surface: rgba(17, 24, 39, 0.82);
+            --surface-solid: #111827;
+            --surface-media: #1a2335;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border-color: rgba(148, 163, 184, 0.16);
+            --border-hover: rgba(56, 189, 248, 0.55);
+            --accent: #38bdf8;
+            --accent-soft: rgba(56, 189, 248, 0.14);
+            --accent-text: #7dd3fc;
+            --shadow-sm: 0 4px 18px rgba(0, 0, 0, 0.35);
+            --shadow-card: 0 12px 32px -10px rgba(0, 0, 0, 0.55);
+            --shadow-hover: 0 24px 48px -12px rgba(56, 189, 248, 0.22);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: "Cairo", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-base);
+            background-image:
+                radial-gradient(circle at 15% 15%, var(--bg-gradient-1) 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, var(--bg-gradient-2) 0%, transparent 45%);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1.25rem;
+            transition: background-color var(--transition), color var(--transition);
+            line-height: 1.6;
+        }
+
+        html[dir="ltr"] body {
+            font-family: "Plus Jakarta Sans", "Cairo", system-ui, -apple-system, sans-serif;
+        }
+
+        .page-shell {
+            width: 100%;
+            max-width: 1140px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        /* Top Controls Bar */
+        .top-bar {
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .control-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.55rem 1rem;
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--border-color);
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            transition:
+                transform var(--transition),
+                border-color var(--transition),
+                background-color var(--transition),
+                box-shadow var(--transition);
+        }
+
+        .control-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--border-hover);
+            box-shadow: var(--shadow-card);
+        }
+
+        .control-btn:active {
+            transform: translateY(0);
+        }
+
+        .control-btn:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .control-btn svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            color: var(--accent);
+        }
+
+        /* Welcome Section */
+        .welcome-section {
+            width: 100%;
+            background: var(--surface);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: 2rem 2.25rem;
+            text-align: center;
+            box-shadow: var(--shadow-card);
+            transition:
+                background-color var(--transition),
+                border-color var(--transition),
+                box-shadow var(--transition);
+        }
+
+        .welcome-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.35rem 0.9rem;
+            border-radius: var(--radius-pill);
+            background: var(--accent-soft);
+            color: var(--accent-text);
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-bottom: 0.9rem;
+        }
+
+        .welcome-badge-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+
+        .welcome-title {
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.65rem;
+            color: var(--text-primary);
+        }
+
+        .welcome-desc {
+            max-width: 720px;
+            margin: 0 auto;
+            font-size: clamp(0.95rem, 1.4vw, 1.08rem);
+            color: var(--text-secondary);
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.75rem;
+            align-items: stretch;
+        }
+
+        .ref-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: inherit;
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+            transition:
+                transform var(--transition),
+                border-color var(--transition),
+                box-shadow var(--transition),
+                background-color var(--transition);
+        }
+
+        .ref-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--border-hover);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .ref-card:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+        }
+
+        /* Uniform Image Container */
+        .card-media {
+            width: 100%;
+            height: 240px;
+            background: var(--surface-media);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 0.85rem;
+            transition: background-color var(--transition), border-color var(--transition);
+        }
+
+        .card-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            border-radius: 10px;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .ref-card:hover .card-media img {
+            transform: scale(1.04);
+        }
+
+        .card-body {
+            padding: 1.25rem 1.35rem 1.4rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            gap: 0.45rem;
+        }
+
+        .card-tag {
+            display: inline-block;
+            align-self: flex-start;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.2rem 0.65rem;
+            border-radius: var(--radius-pill);
+            background: var(--accent-soft);
+            color: var(--accent-text);
+        }
+
+        .card-title {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-top: 0.2rem;
+        }
+
+        .card-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            flex: 1;
+        }
+
+        .card-footer {
+            margin-top: 0.85rem;
+            padding-top: 0.85rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--accent-text);
+        }
+
+        .card-arrow {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--accent-soft);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform var(--transition), background-color var(--transition), color var(--transition);
+        }
+
+        .ref-card:hover .card-arrow {
+            background: var(--accent);
+            color: #ffffff;
+            transform: translateX(-4px);
+        }
+
+        html[dir="ltr"] .ref-card:hover .card-arrow {
+            transform: translateX(4px);
+        }
+
+        html[dir="ltr"] .card-arrow svg {
+            transform: rotate(180deg);
+        }
+
+        /* Footer */
+        .page-footer {
+            text-align: center;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 960px) {
+            .cards-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 1.25rem 1rem;
+                justify-content: flex-start;
+            }
+
+            .top-bar {
+                justify-content: space-between;
+            }
+
+            .welcome-section {
+                padding: 1.5rem 1.25rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+                gap: 1.25rem;
+            }
+
+            .card-media {
+                height: 210px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-shell">
+        <!-- Top Controls -->
+        <header class="top-bar">
+            <button type="button" id="langToggle" class="control-btn" aria-label="تبديل اللغة">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M2 12h20"></path>
+                    <path
+                        d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                    </path>
+                </svg>
+                <span id="langLabel">English</span>
+            </button>
+
+            <button type="button" id="themeToggle" class="control-btn" aria-label="تبديل المظهر">
+                <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2"></path>
+                    <path d="M12 20v2"></path>
+                    <path d="m4.93 4.93 1.41 1.41"></path>
+                    <path d="m17.66 17.66 1.41 1.41"></path>
+                    <path d="M2 12h2"></path>
+                    <path d="M20 12h2"></path>
+                    <path d="m6.34 17.66-1.41 1.41"></path>
+                    <path d="m19.07 4.93-1.41 1.41"></path>
+                </svg>
+                <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: none;">
+                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                </svg>
+                <span id="themeLabel">الوضع الداكن</span>
+            </button>
+        </header>
+
+        <!-- Welcome Message Section -->
+        <section class="welcome-section" aria-labelledby="welcomeTitle">
+            <div class="welcome-badge">
+                <span class="welcome-badge-dot" aria-hidden="true"></span>
+                <span data-i18n="badge">بوابة المراجع التنظيمية المترجمة</span>
+            </div>
+            <h1 id="welcomeTitle" class="welcome-title" data-i18n="welcomeTitle">
+                مرحباً بكم في مكتبة المراجع المترجمة
+            </h1>
+            <p class="welcome-desc" data-i18n="welcomeDesc">
+                تضم هذه الصفحة روابط لصفحات مخصصة تحتوي على ترجمة عربية احترافية ومبسطة لهذه المراجع التنظيمية الأساسية
+                في أنظمة التصنيع الجيد (GMP) وإدارة الأنظمة المحوسبة. اختر المرجع الذي تود استعراضه من البطاقات أدناه.
+            </p>
+        </section>
+
+        <!-- 3 Reference Cards -->
+        <main class="cards-grid" aria-label="المراجع المتوفرة">
+            <!-- Card 1: ISO-9001-2015-EN -->
+            <!-- TODO: Replace href="" with the actual target URL later -->
+            <a href="./References/ISO-9001-2015-EN/index.html" class="ref-card"
+                data-placeholder-link="true">
+                <div class="card-media">
+                    <img src="./References/ISO-9001-2015-EN/ISO-9001-2015.png" alt="ISO-9001-2015-EN" loading="lazy" />
+                </div>
+                <div class="card-body">
+                    <span class="card-tag" data-i18n="card0Tag">ISO</span>
+                    <h2 class="card-title" data-i18n="card0Title">ISO-9001 2015</h2>
+                    <p class="card-subtitle" data-i18n="card0Desc">
+                       نظم إدارة الجودة - متطلبات 
+                    </p>
+                    <div class="card-footer">
+                        <span data-i18n="openRef">استعراض الترجمة</span>
+                        <span class="card-arrow" aria-hidden="true">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 12H5"></path>
+                                <path d="m12 19-7-7 7-7"></path>
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Card 1: Annex 11 -->
+            <!-- TODO: Replace href="" with the actual target URL later -->
+            <a href="./References/Annex11/index.html" class="ref-card"
+                data-placeholder-link="true">
+                <div class="card-media">
+                    <img src="./References/Annex11/annex11.png" alt="EU GMP Annex 11" loading="lazy" />
+                </div>
+                <div class="card-body">
+                    <span class="card-tag" data-i18n="card1Tag">EU GMP</span>
+                    <h2 class="card-title" data-i18n="card1Title">الملحق 11 (Annex 11)</h2>
+                    <p class="card-subtitle" data-i18n="card1Desc">
+                        الأنظمة المحوسبة ومتطلبات التحقق والامتثال وفق المعايير الأوروبية للتصنيع الجيد.
+                    </p>
+                    <div class="card-footer">
+                        <span data-i18n="openRef">استعراض الترجمة</span>
+                        <span class="card-arrow" aria-hidden="true">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 12H5"></path>
+                                <path d="m12 19-7-7 7-7"></path>
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Card 2: GAMP 5 Data Integrity -->
+            <!-- TODO: Replace href="" with the actual target URL later -->
+            <a href="./References/ISPE_GAMP_Records_&_Data_Integrity_Guide/index.html"
+                class="ref-card" data-placeholder-link="true">
+                <div class="card-media">
+                    <img src="./References/ISPE_GAMP_Records_&_Data_Integrity_Guide/GAMPdata.png" alt="GAMP 5 Data Integrity" loading="lazy" />
+                </div>
+                <div class="card-body">
+                    <span class="card-tag" data-i18n="card2Tag">GAMP 5</span>
+                    <h2 class="card-title" data-i18n="card2Title">سلامة البيانات (Data Integrity)</h2>
+                    <p class="card-subtitle" data-i18n="card2Desc">
+                        دليل GAMP 5 لضمان سلامة وموثوقية البيانات الإلكترونية خلال دورة حياة النظام.
+                    </p>
+                    <div class="card-footer">
+                        <span data-i18n="openRef">استعراض الترجمة</span>
+                        <span class="card-arrow" aria-hidden="true">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 12H5"></path>
+                                <path d="m12 19-7-7 7-7"></path>
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Card 3: GAMP 5 Risk -->
+            <!-- TODO: Replace href="" with the actual target URL later -->
+            <a href="./References/ISPE-GAMP-Risk-Approach-Guide/index.html" class="ref-card"
+                data-placeholder-link="true">
+                <div class="card-media">
+                    <img src="./References/ISPE-GAMP-Risk-Approach-Guide/GAMP5risk.png" alt="GAMP 5 Risk Management" loading="lazy" />
+                </div>
+                <div class="card-body">
+                    <span class="card-tag" data-i18n="card3Tag">GAMP 5</span>
+                    <h2 class="card-title" data-i18n="card3Title">إدارة المخاطر (Risk Approach)</h2>
+                    <p class="card-subtitle" data-i18n="card3Desc">
+                        المنهجية القائمة على المخاطر في التحقق من الأنظمة المحوسبة وتقييم الجودة.
+                    </p>
+                    <div class="card-footer">
+                        <span data-i18n="openRef">استعراض الترجمة</span>
+                        <span class="card-arrow" aria-hidden="true">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 12H5"></path>
+                                <path d="m12 19-7-7 7-7"></path>
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+            </a>
+        </main>
+
+        <footer class="page-footer" data-i18n="footerNote">
+            جميع المراجع المعروضة تحتوي على صفحات ترجمة مخصصة — سيتم تفعيل الروابط قريباً.
+        </footer>
+    </div>
+    <script>
+        (function () {
+            const translations = {
+                ar: {
+                    pageTitle: "مكتبة المراجع المترجمة | GMP & GAMP 5",
+                    badge: "بوابة المراجع التنظيمية المترجمة",
+                    welcomeTitle: "مرحباً بكم في مكتبة المراجع المترجمة",
+                    welcomeDesc:
+                        "تضم هذه الصفحة روابط لصفحات مخصصة تحتوي على ترجمة احترافية ومبسطة لهذه المراجع التنظيمية الأساسية في أنظمة التصنيع الجيد (GMP) وإدارة الأنظمة المحوسبة. اختر المرجع الذي تود استعراضه من البطاقات أدناه.",
+                    card0Tag: "ISO",
+                    card0Title: "ISO-9001 2015",
+                    card0Desc:
+                        "نظم إدارة الجودة – متطلبات",
+                    card1Tag: "EU GMP",
+                    card1Title: "الملحق 11 (Annex 11)",
+                    card1Desc:
+                        "الأنظمة المحوسبة ومتطلبات التحقق والامتثال وفق المعايير الأوروبية للتصنيع الجيد.",
+                    card2Tag: "GAMP 5",
+                    card2Title: "سلامة البيانات (Data Integrity)",
+                    card2Desc:
+                        "دليل GAMP 5 لضمان سلامة وموثوقية البيانات الإلكترونية خلال دورة حياة النظام.",
+                    card3Tag: "GAMP 5",
+                    card3Title: "إدارة المخاطر (Risk Approach)",
+                    card3Desc:
+                        "المنهجية القائمة على المخاطر في التحقق من الأنظمة المحوسبة وتقييم الجودة.",
+                    openRef: "استعراض الترجمة",
+                    footerNote:
+                        "جميع المراجع المعروضة تحتوي على صفحات ترجمة مخصصة — اختر أي بطاقة للانتقال.",
+                    langButton: "English",
+                    themeToDark: "الوضع الداكن",
+                    themeToLight: "الوضع الفاقع",
+                    langAria: "التبديل إلى اللغة الإنجليزية",
+                    themeAria: "تبديل مظهر الصفحة"
+                },
+                en: {
+                    pageTitle: "Translated References Library | GMP & GAMP 5",
+                    badge: "Translated Regulatory References Portal",
+                    welcomeTitle: "Welcome to the Translated References Library",
+                    welcomeDesc:
+                        "This page provides access to dedicated pages containing translations of these core regulatory references for Good Manufacturing Practice (GMP) and computerized systems. Select any reference card below to view its translated content.",
+                    card0Tag: "ISO",
+                    card0Title: "ISO-9001 2015",
+                    card0Desc:
+                        "Quality management systems — Requirements",
+                    card1Title: "EU GMP Annex 11",
+                    card1Desc:
+                        "Computerised systems validation, governance, and compliance requirements under EU GMP.",
+                    card2Tag: "GAMP 5",
+                    card2Title: "GAMP 5 Data Integrity",
+                    card2Desc:
+                        "Guidance on ensuring electronic data integrity and reliability across the system lifecycle.",
+                    card3Tag: "GAMP 5",
+                    card3Title: "GAMP 5 Risk Approach",
+                    card3Desc:
+                        "Risk-based approach to compliant computerized systems validation and quality management.",
+                    openRef: "View Translation",
+                    footerNote:
+                        "Each reference card links to its dedicated translated page.",
+                    langButton: "العربية",
+                    themeToDark: "Dark Mode",
+                    themeToLight: "Light Mode",
+                    langAria: "Switch to Arabic",
+                    themeAria: "Toggle color theme"
+                }
+            };
+
+            const htmlEl = document.documentElement;
+            const themeToggleBtn = document.getElementById("themeToggle");
+            const themeLabelEl = document.getElementById("themeLabel");
+            const sunIcon = document.getElementById("themeIconSun");
+            const moonIcon = document.getElementById("themeIconMoon");
+
+            const langToggleBtn = document.getElementById("langToggle");
+            const langLabelEl = document.getElementById("langLabel");
+
+            let currentTheme = localStorage.getItem("router_theme") || "light";
+            let currentLang = localStorage.getItem("router_lang") || "ar";
+
+            function applyTheme(theme) {
+                currentTheme = theme;
+                htmlEl.setAttribute("data-theme", theme);
+                localStorage.setItem("router_theme", theme);
+
+                const isDark = theme === "dark";
+                sunIcon.style.display = isDark ? "block" : "none";
+                moonIcon.style.display = isDark ? "none" : "block";
+
+                const dict = translations[currentLang];
+                themeLabelEl.textContent = isDark ? dict.themeToLight : dict.themeToDark;
+            }
+
+            function applyLanguage(lang) {
+                currentLang = lang;
+                const dict = translations[lang];
+                htmlEl.setAttribute("lang", lang);
+                htmlEl.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+                localStorage.setItem("router_lang", lang);
+
+                document.title = dict.pageTitle;
+                langLabelEl.textContent = dict.langButton;
+                langToggleBtn.setAttribute("aria-label", dict.langAria);
+                themeToggleBtn.setAttribute("aria-label", dict.themeAria);
+
+                document.querySelectorAll("[data-i18n]").forEach((el) => {
+                    const key = el.getAttribute("data-i18n");
+                    if (dict[key]) {
+                        el.textContent = dict[key];
+                    }
+                });
+
+                applyTheme(currentTheme);
+            }
+
+            themeToggleBtn.addEventListener("click", () => {
+                applyTheme(currentTheme === "light" ? "dark" : "light");
+            });
+
+            langToggleBtn.addEventListener("click", () => {
+                applyLanguage(currentLang === "ar" ? "en" : "ar");
+            });
+
+            // Prevent page reload while href="" is intentionally left empty
+            document.querySelectorAll('a[data-placeholder-link="true"]').forEach((link) => {
+                link.addEventListener("click", (event) => {
+                    const href = link.getAttribute("href");
+                    if (!href || href.trim() === "") {
+                        event.preventDefault();
+                    }
+                });
+            });
+            applyLanguage(currentLang);
+        })();
+    </script>
+</body>
+</html>
